@@ -1,0 +1,26 @@
+order,key,value_type,description,status,certification_use
+1,VMUUID,string,Virtual Machine universally unique identifier,active,required
+2,SiteName,string,"Sitename, for example the GOCDB site name",active,required
+3,SiteCountry,string,ISO 3166-1 alpha-2 country code of the resource provider,active,required
+4,MachineName,string,VM identifier local to the site,active,optional
+5,LocalUserId,string,Local username,withdrawn,required
+6,LocalGroupId,string,Local group name,withdrawn,required
+7,GlobalUserName,string,"Non-reassignable subject identifier: EGI Check-in unique identifier, or a legacy X.509 DN where the legacy path is used",active,required
+8,SubjectUniqueId,string,Check-in non-reassignable unique user identifier; required even when GlobalUserName carries a legacy DN,active,required
+9,FQAN,string,VOMS fully qualified attribute name where the legacy VOMS path is used,active,optional
+10,Status,string,"Completion status: started, completed, or suspended",active,required
+11,StartTime,int,Epoch seconds; required when Status is started completed or suspended,active,required
+12,EndTime,int,Epoch seconds; required when Status is completed,active,required
+13,SuspendDuration,int,Seconds spent suspended,active,optional
+14,WallDuration,int,Wall-clock seconds actually used,active,required
+15,CpuDuration,int,CPU seconds consumed,active,required
+16,CpuCount,int,Number of CPUs allocated,active,required
+17,NetworkType,string,Network type description,active,optional
+18,NetworkInbound,int,GiB received,active,required
+19,NetworkOutbound,int,GiB sent,active,required
+20,Memory,int,Memory allocated to the VM (MiB),active,required
+21,Disk,int,Disk allocated to the VM (GiB),active,required
+22,StorageRecordId,string,Link to an associated storage record,active,optional
+23,ImageId,string,Local image identifier,active,required
+24,ImagePID,string,"Persistent identifier of the VM image; globally unique, persistent and resolvable. A DOI is not required.",active,required
+25,CloudType,string,"Cloud management framework, for example OpenStack or OpenNebula",active,required

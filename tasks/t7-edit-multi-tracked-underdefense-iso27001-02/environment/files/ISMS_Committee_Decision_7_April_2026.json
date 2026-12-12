@@ -1,0 +1,178 @@
+{
+  "document_title": "ISMS Committee decision record",
+  "meeting_date": "2026-04-07",
+  "status": "Approved for issue",
+  "organization": {
+    "legal_name": "Bailey-Steele",
+    "domain": "baileysteele.com",
+    "certified_site": "0183 Mathew Terrace, Melindaberg, CA 60203",
+    "remote_personnel_in_scope": true,
+    "not_a_nydfs_covered_entity": true
+  },
+  "attendees": [
+    {"name": "Max Kim", "role": "CEO and ISMS Committee Chair", "email": "max.kim@baileysteele.com"},
+    {"name": "Sabrina Craig", "role": "ISMS Manager", "email": "sabrina.craig@baileysteele.com"},
+    {"name": "Lindsey Malone", "role": "IT Director", "email": "lindsey.malone@baileysteele.com"},
+    {"name": "Jean Morris", "role": "SOC Lead", "email": "jean.morris@baileysteele.com"},
+    {"name": "Thomas Jones", "role": "Security Engineer", "email": "thomas.jones@baileysteele.com"}
+  ],
+  "purpose": "Adopt the corrective design that Sabrina Craig will issue on April 8, 2026 as version 1.1 of the four policies sampled in Wright PLC surveillance report BS-27001-2026-S1, so NC-01 through NC-04 can be submitted for documentary verification.",
+  "issue": {
+    "version": "1.1",
+    "final_status_date": "2026-04-08",
+    "issuer": "Sabrina Craig",
+    "next_revision_rule": "Date of Next Revision is the first anniversary of the version 1.1 final-status date. It is not the Wright PLC evidence deadline and not the anniversary of the version 1.0 final-status date.",
+    "version_table_dates_us_format": "Month D, YYYY",
+    "version_1_0_lifecycle_same_on_all_four_policies": [
+      {"version": "1.0", "date": "2024-11-18", "author": "Sabrina Craig", "description": "Issued"},
+      {"version": "1.0", "date": "2025-01-09", "author": "Lindsey Malone", "description": "Reviewed"},
+      {"version": "1.0", "date": "2025-01-16", "author": "Max Kim", "description": "Approved"},
+      {"version": "1.0", "date": "2025-01-20", "author": "Sabrina Craig", "description": "Granted FINAL status"}
+    ],
+    "version_1_1_row": {
+      "version": "1.1",
+      "date": "2026-04-08",
+      "author": "Sabrina Craig",
+      "thumbnail_rule": "One short thumbnail, not a full diff. Identify the row as version 1.1 and cite only the finding that policy closes: NC-01 on the change policy, NC-02 on the patch policy, NC-03 on the software installation policy, NC-04 on the log policy. Do not include certificate numbers, client names, or exposure amounts."
+    },
+    "log_policy_note": "The second version 1.0 description currently says Updated. Correct that description to Reviewed so the four policies share one lifecycle."
+  },
+  "products": {
+    "siem": "Graylog",
+    "siem_deployment": "on-premises",
+    "edr": "CrowdStrike Falcon",
+    "configuration_management": "Ansible Automation Platform",
+    "chef_decommissioned": "2025-09-30",
+    "ntp_primary": "time.nist.gov",
+    "ntp_internal_peer": "ntp.baileysteele.com",
+    "system_of_record_for_changes": "the change log",
+    "email_is_not_the_system_of_record": true
+  },
+  "controlled_document_titles": [
+    "Bailey-Steele Change Management Policy",
+    "Bailey-Steele Patch Management Policy",
+    "Bailey-Steele Software Installation Policy",
+    "Bailey-Steele Log Management Policy",
+    "Bailey-Steele Critical Asset Registry",
+    "Bailey-Steele Standard Change Catalog",
+    "Bailey-Steele Software Blocklist",
+    "Bailey-Steele Vulnerability Management Policy",
+    "Bailey-Steele Access Control Policy",
+    "Bailey-Steele Risk Assessment",
+    "Bailey-Steele Log Sources"
+  ],
+  "cross_references": "Each of the four policies lists the other three by the exact titles above, and keeps its existing related-document references with Bailey-Steele substituted for the company placeholder. The controlled software list is the Software Blocklist. Do not leave Software Blacklist as an operative title.",
+  "change_categories": {
+    "count": 3,
+    "names": ["Standard", "Normal", "Emergency"],
+    "definitions": {
+      "Standard": "Pre-authorized, repeatable, overall impact value 1, and listed on the Bailey-Steele Standard Change Catalog. No prior CAB approval. Record the change in the change log within 1 business day after implementation.",
+      "Normal": "Any planned production change that is not on the Bailey-Steele Standard Change Catalog, and any planned change with overall impact value 2 or higher. CAB approval is required before production implementation.",
+      "Emergency": "An immediate production change to prevent or contain a Priority 1 operational or security incident. It is not a substitute for a Normal change that could have been scheduled."
+    },
+    "do_not_keep_the_old_meaning": "The inherited policy uses standard for ordinary planned work and defines only two types. That usage is withdrawn."
+  },
+  "cab": {
+    "chair": "Sabrina Craig, ISMS Manager, votes only to break a tie",
+    "standing_members": ["Max Kim", "Lindsey Malone", "Jean Morris", "Thomas Jones"],
+    "quorum": "Chair plus two standing members",
+    "quorum_exclusion": "The requester and the implementer do not count toward quorum."
+  },
+  "approval_matrix_before_production": [
+    {"overall_impact_value": 1, "path": "Standard if listed on the Bailey-Steele Standard Change Catalog; otherwise Normal", "approval": "Catalog pre-approval, or the ISMS Manager if the change is not on the catalog"},
+    {"overall_impact_value": 2, "path": "Normal", "approval": "CAB quorum"},
+    {"overall_impact_value": 3, "path": "Normal", "approval": "CAB quorum and Max Kim"},
+    {"overall_impact_value": 4, "path": "Normal", "approval": "CAB quorum and Max Kim"},
+    {"overall_impact_value": 5, "path": "Normal", "approval": "CAB quorum, Max Kim, and written acknowledgment by the ISMS Committee"}
+  ],
+  "segregation": "The requester cannot be the sole approver. The implementer cannot approve the change. For an emergency change, verbal approval is required from the on-call Incident Commander and the ISMS Manager, two different people, neither of whom is the implementer.",
+  "emergency_rules": {
+    "approval_when_reachable": "If the Incident Commander and the ISMS Manager are reachable, both must approve before production promotion. The 4-hour window is not a substitute for that approval.",
+    "unreachable_fallback": "If one of those two approvers is unreachable, the reachable approver may approve and the other must confirm within 4 hours after production promotion.",
+    "ceo_notification": "If overall impact is 4 or 5, or the asset is marked Core Function = Yes, notify Max Kim within 4 hours after production promotion. A notice at or before the 4-hour mark is timely.",
+    "retrospective_cab": "Every emergency change receives a retrospective CAB review within 2 business days after the production implementation date.",
+    "emergency_production_access_hours": 8,
+    "emergency_access_rule": "Emergency production access is time-bound to 8 hours, logged, and revoked at the end of the change window or at 8 hours, whichever is sooner. The implementer cannot grant that access, including to themselves."
+  },
+  "pir": {
+    "required_when_overall_impact_at_least": 3,
+    "window": "within 5 business days after the production implementation date",
+    "what_counts": "A meeting counts as the post-implementation review only if the minutes expressly record a post-implementation review decision. Noting the change, or recording that there were no objections, is not a PIR decision."
+  },
+  "business_day_rule": {
+    "definition": "Monday through Friday, excluding days Bailey-Steele observes on the US Office of Personnel Management federal holiday calendar.",
+    "day_zero": "The production implementation date is day zero. The deadline is the Nth following business day.",
+    "on_deadline_is_timely": true,
+    "march_2026_fact": "No US federal holiday falls on March 13, 16, 17, 18, or 19, 2026."
+  },
+  "scope_of_a_change_record": "A change record in the change log is required for every production change to an in-scope Bailey-Steele information system, including cloud control-plane changes, infrastructure-as-code changes, security-tooling changes, and installation, upgrade, or removal of software on production systems. The record is not limited to assets on the Bailey-Steele Critical Asset Registry. Test and development changes that cannot affect production do not need CAB approval, but a change record is still required if production data is used.",
+  "rollback": "A rollback plan is required when the overall impact value is 2 or higher. Replace the inherited phrase that calls Low and higher a big impact. Do not raise the threshold above 2.",
+  "impact_scoring": {
+    "scale_source": "Keep the Appendix 1.2 narrative rows for values 1 through 5 unchanged. Add the following scoring rule beside that matrix; do not overwrite the narrative cells.",
+    "overall_rule": "Overall impact value is the highest of the Business, Financial, Legal, and Reputational scores. Do not average.",
+    "financial_bands": [
+      {"value": 1, "exposure": "$0"},
+      {"value": 2, "exposure": "$0.01 through $9,999.99"},
+      {"value": 3, "exposure": "$10,000.00 through $49,999.99"},
+      {"value": 4, "exposure": "$50,000.00 through $249,999.99"},
+      {"value": 5, "exposure": "$250,000.00 or more"}
+    ],
+    "business_rule": "If the changed asset is Core Function = Yes in the critical asset extract and the contracted service was degraded below the contracted standard until it was restored, Business Impact is 4, unless the whole company was impacted, in which case Business Impact is 5.",
+    "legal_rule": "Legal Impact is 1 when no litigation, prosecution, regulatory fine, or regulatory notice has been commenced or received.",
+    "reputational_rule": "Reputational Impact is 2 when one or more clients are aware and there is no media coverage. Value 3 requires local media coverage. Do not refuse a score of 2 merely because Appendix 1.2 mentions a single client.",
+    "worked_example": {
+      "change_id": "CR-2026-041",
+      "where": "Change Management Policy, under the emergency procedure. Do not fill the blank Appendix 1.1 form with this incident.",
+      "facts_live_in": "Wright PLC surveillance report for the timeline, critical_asset_extract.csv for Core Function, and the privileged counsel note for exposure inputs.",
+      "must_record": ["each dimension score", "overall impact value", "whether emergency approval was obtained before promotion", "whether segregation of duties was met", "retrospective CAB deadline date and whether the March 19, 2026 review was timely", "PIR deadline date and whether a PIR was completed", "whether Max Kim's notification was timely", "whether emergency production access stayed within 8 hours"],
+      "must_not_record": ["the service-credit dollar total", "tenant legal names", "the certificate number", "any suspension recommendation", "the hourly rate or per-tenant cap"]
+    }
+  },
+  "test_data": "Production ePHI and primary account numbers are not copied into a test environment unless that environment is controlled to the same standard as production. Keep the existing requirement to test in an isolated, controlled, and representative environment where one is possible.",
+  "new_system_checklist": "Keep the existing add and remove checklists. Replace the decommissioned Chef agent with enrollment in Ansible Automation Platform. Name CrowdStrike Falcon and Graylog where the checklist still has product placeholders. Adding or removing a production component is itself a change record.",
+  "patch_management": {
+    "production_patches_are_changes": true,
+    "use_the_same_three_categories_and_approval_matrix": true,
+    "sla_clock_starts": "vendor patch availability date, not the scan date",
+    "sla_calendar_days": {
+      "critical_cvss_9.0_to_10.0": 7,
+      "high_cvss_7.0_to_8.9": 30,
+      "medium_cvss_4.0_to_6.9": 90,
+      "low_cvss_0.1_to_3.9": 180
+    },
+    "kev_rule": "If kev is Y, treat the item as Critical and use the 7-calendar-day SLA regardless of CVSS.",
+    "boundary_included_in_higher_band": "CVSS 9.0 is Critical, 7.0 is High, and 4.0 is Medium.",
+    "no_vendor_patch": "Put a compensating control in place within the same window and document it as a change. Use Normal if the overall impact value is 2 or higher; otherwise Standard.",
+    "exceptions": "A delay is a documented Normal change approved under the Change Management Policy. An exception_approved value counts as approved only when it is Y or y. Any other value, including n, N, and blank, is not an approved exception.",
+    "overdue_definition": "Deadline is the vendor patch availability date plus the SLA in calendar days. Days overdue equals the surveillance end date minus the deadline, in calendar days. A row is overdue only when days overdue is 1 or greater. A deadline that falls on the surveillance end date is not overdue.",
+    "surveillance_end_date": "2026-03-31",
+    "population": "environment exactly Production. Test, Staging, and Endpoint rows are out of the appendix.",
+    "internet_facing_column": "Do not use internet_facing to change the SLA.",
+    "appendix": {
+      "title": "Production patch items overdue as of March 31, 2026",
+      "columns": ["asset_id", "hostname", "cvss", "kev", "vendor_patch_available", "sla_days", "days_overdue"],
+      "sort": "days_overdue descending, then asset_id ascending",
+      "include_only_overdue_unapproved_production_rows": true
+    },
+    "laptop_rule_unchanged": "Employees still enable automatic operating-system updates on laptops. Do not route ordinary laptop automatic updates through CAB."
+  },
+  "software_installation": {
+    "production_install_upgrade_or_removal_is_a_change": true,
+    "asset_manager_still_installs_initial_endpoint_software": true,
+    "pentest_exception_unchanged": "The penetration-test team may still install tools only on virtual machines or on an isolated network provided by Bailey-Steele. Do not extend that exception to production.",
+    "endpoint_tooling_placeholder": "Replace the productivity-tools placeholder with CrowdStrike Falcon, the corporate VPN, and similar endpoint tooling."
+  },
+  "logging": {
+    "immediately_available_days": 92,
+    "archive_days": 365,
+    "why_92": "92 days is the commitment that covers PCI DSS v4.0.1 requirement 10.5.1's most recent three months immediately available. Do not leave the operative hot retention at 90 days.",
+    "capacity_rule": "Raise an alert at 80 percent of index capacity. Do not delete in-scope logs to free capacity before the retention period ends. The 512 gigabyte deletion trigger is withdrawn.",
+    "change_record_package_retention": "The change record, approval, test evidence, rollback plan, and post-implementation review are retained for 3 years after change closure in the ISMS records store. This is an organizational retention choice covering the certification cycle. It is not an ISO-mandated period, and it is not the SIEM retention period.",
+    "hipaa_distinction": "45 CFR 164.316(b)(2)(i) six-year retention applies to required HIPAA documentation. It does not reset every technical audit log to six years. Do not cite that section as the SIEM retention period.",
+    "configuration_changes": "System configuration changes remain logged, and each production configuration-change log must be correlatable to a change-record ID.",
+    "clock": "All in-scope systems synchronize to time.nist.gov as the primary source, with internal peer ntp.baileysteele.com.",
+    "aws_logs": "Keep the requirement that AWS access, resource allocation, and utilization logs are sent to Graylog."
+  },
+  "citations_the_auditor_already_specified": "Use the operative 2022 citations and SoA commitments named in the surveillance report. A 2013 number may remain only as a formerly note. Do not describe ISO/IEC 27001:2022 clause 10.1 as the corrective-action clause. Do not write that ISO requires a 90-day minor-nonconformity deadline. Do not describe Bailey-Steele as a NYDFS covered entity.",
+  "privilege": "Client identities and the quantified service-credit exposure for CR-2026-041 are in the privileged counsel note. They are not for the certification-body submission. Record impact values only."
+}

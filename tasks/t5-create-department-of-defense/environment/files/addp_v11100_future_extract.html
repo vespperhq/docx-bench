@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MDR Future ADDP — working extract, version 1.11.00</title>
+</head>
+<body>
+  <p>Working extract of the Defense Health Agency technical document published 10 January 2025, Active Duty Dental Plan (ADDP) for the MHS Data Repository (MDR), version 1.11.00, Future Specification. Author of record on that publication: Misty D. Mercer. This extract keeps the passages that differ from version 1.10.04 and the passages that were not fully updated. It is not a clean specification.</p>
+
+  <h1>Cover as published</h1>
+  <p>10 January 2025</p>
+  <p>Active Duty Dental Plan (ADDP) for the MHS Data Repository (MDR) (Version 1.11.00) Future Specification</p>
+
+  <h1>Revision row added in version 1.11.00</h1>
+  <table>
+    <thead>
+      <tr><th>Version</th><th>Date</th><th>Para/Tbl/Fig</th><th>Originator</th><th>Description of Change</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1.11.00</td>
+        <td>1/12/2025</td>
+        <td>Table 3; Section XII</td>
+        <td>W. Funk</td>
+        <td>Implemented T5 Regions. Removed requirement for dental readiness file.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>The cover date is 10 January 2025. The revision-history date on the published row is 1/12/2025. Do not “correct” that history date.</p>
+
+  <h1>Background as published in version 1.11.00</h1>
+  <p>This file specification describes the Active Duty Dental Plan claims and provider data in the MHS Data Repository.</p>
+
+  <h1>Transmission as published</h1>
+  <p>The data feeds are transmitted monthly according to the rules specified in the ADDP contract. The ICD for the feed is the 15th calendar day of each month.</p>
+
+  <h1>Organization and batching as published — not fully cleaned</h1>
+  <p>Raw files are still described as <code>/mdr/raw/dental/addp/claims/dyymmdd.txt.Z</code> and <code>/mdr/raw/dental/addp/provider/dyymmdd.txt.Z</code>. The published sentence still says raw batches must remain available to the staff at TMA.</p>
+  <p>Table 1 in the published future specification still lists three output products, including the readiness extract:</p>
+  <table>
+    <thead>
+      <tr><th>MDR ADDP File</th><th>File Naming Convention</th><th>Member Name</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ADDP Claims File</td><td>/mdr/pub/dental/addp/claims/fy**</td><td>fy**.sas7bdat</td></tr>
+      <tr><td>ADDP Readiness CDR Extract</td><td>/mdr/pub/dental/addp/readiness/fy**/addp_ready.txt</td><td>N/A</td></tr>
+      <tr><td>ADDP Provider File</td><td>/mdr/pub/dental/addp/provider</td><td>Providers.sas7bdat</td></tr>
+    </tbody>
+  </table>
+  <p>That Table 1 row for the readiness extract contradicts the 1.11.00 revision-history description. The contradiction was not resolved in the published future text.</p>
+
+  <h1>Update process as published</h1>
+  <p>The MDR ADDP files will be updated on a monthly basis.</p>
+  <p>The four line-item scenarios (rejected; adjusted and netted; new unmatched line added; resubmit dumped and original kept) are unchanged from version 1.10.04. Dollar fields on an adjusted line are summed to a net amount. A duplicate initial claim inside a feed is still defined as a null adjustment, a null line-item rejection code, and the same claim id, line number, claim paid date, claim finalized date, billed amount, and allowed amount.</p>
+
+  <h1>Refresh frequency as published</h1>
+  <ul>
+    <li>Current and prior FY: monthly</li>
+    <li>All other FYs: twice a year, in October and April</li>
+    <li>After 5 years, stop processing back FYs</li>
+  </ul>
+
+  <h1>Record-layout changes as published</h1>
+  <p>Version 1.11.00 did not republish a shortened claims layout. It amended rules and added T5 fields. Relevant published rows:</p>
+  <table>
+    <thead>
+      <tr><th>Data element</th><th>SAS name</th><th>Format</th><th>Business rule as published in 1.11.00</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Residence Region</td><td>resreg</td><td>$2</td><td>MOD_REG, based on matching FY, FM and deerszip. No longer required.</td></tr>
+      <tr><td>Residence TNEX Region</td><td>restnex</td><td>$1</td><td>HSSCREG, based on matching FY, FM and deerszip. No longer populated.</td></tr>
+      <tr><td>Provider TNEX Region</td><td>pvtnex</td><td>$1</td><td>HSSCREG, based on matching FY, FM and deerszip. No longer populated.</td></tr>
+      <tr><td>Beneficiary T3 Region</td><td>ben_t3_reg</td><td>$2</td><td>t3_reg; Based on matching FY, FM and patzip. No longer populated as of January 2025.</td></tr>
+      <tr><td>Beneficiary T17 Region</td><td>ben_t17_reg</td><td>$2</td><td>T17_reg; based on matching FY, FM and patzip</td></tr>
+      <tr><td>Beneficiary T5 Region</td><td>ben_t5_reg</td><td>$2</td><td>T5_reg; based on matching FY, FM and patzip</td></tr>
+      <tr><td>Provider T3 Region</td><td>prov_t3_reg</td><td>$2</td><td>t3_reg; based on matching FY, FM and provzip. No longer populated as of January 2025.</td></tr>
+      <tr><td>Provider T17 Region</td><td>prov_t17_reg</td><td>$2</td><td>T17_reg; based on matching FY/FM and provzip</td></tr>
+      <tr><td>Provider T5 Region</td><td>prov_t5_reg</td><td>$2</td><td>T5_reg; based on matching FY/FM and provzip</td></tr>
+      <tr><td>Enrollment Site T3 Region</td><td>enr_t3_reg</td><td>$2</td><td>t3_reg, based on FY/Enrollment Site. No longer required as of January 2025.</td></tr>
+      <tr><td>Enrollment Site T2017 Region</td><td>enr_t17_reg</td><td>$2</td><td>t17_reg, based on FY/Enrollment Site</td></tr>
+      <tr><td>Referring MTF T3 Region</td><td>ref_t3_reg</td><td>$2</td><td>t3_reg, based on FY/Referring MTF. No longer required as of January 2025.</td></tr>
+      <tr><td>Referring MTF T2017 Region</td><td>ref_t17_reg</td><td>$2</td><td>t17_reg, based on FY/Referring MTF</td></tr>
+      <tr><td>Enrollment Site T5 Region</td><td>enr_t5_reg</td><td>$2</td><td>T5_reg, based on FY/Enrollment Site</td></tr>
+      <tr><td>Referring MTF T5 Region</td><td>ref_t5_reg</td><td>$2</td><td>T5_reg, based on FY/Referring MTF</td></tr>
+    </tbody>
+  </table>
+  <p>The published future text shortened only the Omni-CAD labels “Beneficiary T2017 Region” and “Provider T2017 Region” to “Beneficiary T17 Region” and “Provider T17 Region”. Enrollment site and referring MTF labels still say T2017. SAS names did not change. Insert the two Omni-CAD T5 rows immediately after the matching T2017 row (ben_t5_reg after ben_t17_reg; prov_t5_reg after prov_t17_reg). Insert both DMIS T5 rows at the end of the DMIS ID Index Table Merge section, after ref_t17_reg, enrollment site first.</p>
+
+  <h1>Section XII as published — not fully cleaned</h1>
+  <p>With each ADDP processing, a special output file is prepared. The special output file is the CDA Dental Readiness Extract. The CDA Dental Readiness Extract is due by the 25th of each month. This file only consists of new records from the most recent /mdr/apub/dental/addp/claims/fyXX/dYYMMDD. The published future specification still includes the extract layout (patient name, sponsor SSN, patient type, date of birth, EDIPN, start date, CDT code, DRC, DTF, DMISID) even though the revision history says the dental readiness file requirement was removed.</p>
+
+  <h1>Analyst overlay — not part of the 10 January 2025 publication</h1>
+  <p>The notes below were left on a shared copy. They are not approved text. The Decisions sheet says which, if any, may be published.</p>
+  <ul>
+    <li>Draft revision row, not approved: version 1.12.00, date 3/1/2026, originator W. Funk, description “Move the ICD to the 10th business day and drop dentalclass.”</li>
+    <li>Draft proposal to drop the dentalclass element because the readiness extract is going away.</li>
+    <li>Draft proposal to fill source positions 120-133 with a placeholder element named gap_filler.</li>
+    <li>Draft proposal to publish SAS name ben_t5_region instead of ben_t5_reg.</li>
+    <li>Draft proposal to add ACV group code SR-HOLD when elg_grp is Q.</li>
+    <li>Scratch output used in a test load: /mdr/scratch/addp_t5_trial. Do not document that path.</li>
+    <li>A field user in Port Aaron coded East as EA in a side file. That code is not a published T5 value.</li>
+  </ul>
+</body>
+</html>

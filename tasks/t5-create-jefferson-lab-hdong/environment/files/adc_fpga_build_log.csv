@@ -1,0 +1,12 @@
+record_type,key,date_or_device,detail,used,available
+revision,0x090D,2014-04-14,Status 2 reads back ADC counts. CONFIG1 bits 11-8 select the channel. Status 3 and Status 4 added for FPGA core temperature and Vint.,,
+revision,0x090E,2014-06-02,Trigger-path hit bits use the Config 3 threshold for every channel.,,
+revision,0x090F,2014-09-19,Hit bits are formed after pedestal subtraction.,,
+revision,0x0910,2015-01-08,TrigAcknowledge is driven on AUX_IO(3) after the processed data for a trigger have been written to the external FIFO.,,
+revision,0x0911,2015-04-10,Sync Disable added. CONFIG3 bit 15 = 1 stops Sync from resetting the FIFO that receives data from the ADC IC.,,
+synthesis,slice_lut,xc4vlx25-10ff668,"full-chip ADC FPGA image 0x0911, last log on the build server",14880,21504
+synthesis,slice_ff,xc4vlx25-10ff668,"full-chip ADC FPGA image 0x0911, last log on the build server",11206,21504
+synthesis,bram_18kb,xc4vlx25-10ff668,"full-chip ADC FPGA image 0x0911, last log on the build server",46,72
+synthesis,dsp48,xc4vlx25-10ff668,"full-chip ADC FPGA image 0x0911, last log on the build server",18,48
+timing,achieved_mhz,xc4vlx25-10ff668,"constraint period 4.000 ns; report slack from this frequency, not from a pre-rounded period",253.0,
+note,log_limit,2026-11-04,Build server export stopped at 0x0911. The repair-lot tag after this export is not in this file.,,

@@ -1,0 +1,35 @@
+record_type,seq,field_name,field_length,data_type,value_range,functional_description
+Claim,1,Patient Name,52,Character,None,Legal full name of the patient.
+Claim,2,VA ICN,17,Character,"10 digits, V, 6 digits","VA Integration Control Number. 17 characters: 10 digits, the letter V, and 6 checksum digits. Do not send a Social Security Number and do not send the 10-digit stem alone."
+Claim,3,Service,1,Character,"A, C, F, M, N, S, X",Branch of the sponsor. A Army; C Coast Guard; F Air Force; M Marine Corps; N Navy; S Space Force; X Not applicable.
+Claim,4,Claim Status Date,8,Date,YYYYMMDD,Date the clearinghouse assigned the current claim status. Format YYYYMMDD.
+Claim,5,First Date of Treatment,8,Date,YYYYMMDD,First date of treatment on the line. Format YYYYMMDD.
+Claim,6,Last Date of Treatment,8,Date,YYYYMMDD,Last date of treatment on the line. Format YYYYMMDD. This is the date from which the 180-day filing measure runs.
+Claim,7,Number of Admissions,3,Numeric,None,"Count of admissions. Right justified, not zero-filled."
+Claim,8,Occupied Bed Days,3,Numeric,None,"Occupied bed days. Right justified, not zero-filled."
+Claim,9,Visits,3,Numeric,None,"Outpatient visit count. Right justified, not zero-filled."
+Claim,10,Facility Name,40,Character,None,Rendering community site name. Not a VA medical center name.
+Claim,11,Authorization Key,15,Character,None,"VA authorization number. Same value carried on the upstream 837 in Loop 2300, REF*G1, REF02. Blank if the clearinghouse received no authorization number."
+Claim,12,Primary Diagnosis,8,Character,"ICD-10-CM, no decimal","Primary diagnosis, ICD-10-CM, decimal point removed, left justified. A required seventh character must be present. Do not store ICD-9-CM."
+Claim,13,Billed Amount,9,Numeric,"Cents, no decimal point","Billed amount in cents, no decimal point and no comma. Right justified, not zero-filled."
+Claim,14,Allowed Amount,9,Numeric,"Cents, no decimal point","Allowed amount in cents, no decimal point and no comma. Right justified, not zero-filled."
+Claim,15,Paid Amount,9,Numeric,"Cents, no decimal point","Amount paid by the administrator, in cents, no decimal point and no comma. Right justified, not zero-filled."
+Claim,16,CARC,3,Character,Blank or CARC,"Claim Adjustment Reason Code. Blank if the line has no adjustment. A populated CARC is an adjudicated denial or adjustment, not an ingest rejection."
+Claim,17,Received Date,8,Date,YYYYMMDD,Date the clearinghouse received the claim. Format YYYYMMDD.
+Claim,18,Place of Service,2,Character,CMS POS code,CMS place-of-service code.
+Claim,19,Referral Tracking Number,15,Character,None,Tracking number that ties the line to a referral record. Blank if the clearinghouse has no tracking number.
+Claim,20,Administrator Code,1,Character,O or T,O Optum Serve (Community Care Network Regions 1 through 3). T TriWest Healthcare Alliance (Regions 4 and 5). This exchange accepts O only.
+Referral,1,VA ICN,17,Character,"10 digits, V, 6 digits","VA Integration Control Number. 17 characters: 10 digits, the letter V, and 6 checksum digits. Do not send a Social Security Number and do not send the 10-digit stem alone."
+Referral,2,Service,1,Character,"A, C, F, M, N, S, X",Branch of the sponsor. A Army; C Coast Guard; F Air Force; M Marine Corps; N Navy; S Space Force; X Not applicable.
+Referral,3,Sponsor Status,1,Character,"A, N, V",Sponsor status. A Active Duty; N National Guard; V Reserve.
+Referral,4,Coverage Request Sequence,9,Character,None,Sequence identifier for the coverage request. Ties to the authorization key on the claim record.
+Referral,5,Pre-Authorization Request Type,2,Character,"IP, OP, EM, UC",IP inpatient; OP outpatient; EM emergency; UC urgent care. EM is a request-type code only. It does not prove 72-hour notice.
+Referral,6,Diagnosis 1,8,Character,"ICD-10-CM, no decimal","Primary pre-authorization diagnosis, ICD-10-CM, decimal point removed, left justified. Blank is not allowed on Diagnosis 1."
+Referral,7,Diagnosis 2,8,Character,"ICD-10-CM, no decimal, or blank","Secondary pre-authorization diagnosis, ICD-10-CM, decimal point removed, left justified. Blank is allowed."
+Referral,8,Referral Tracking Number,15,Character,None,Referral tracking number. Used to link claim lines.
+Referral,9,Decision Code,8,Character,"APPROVED, DENIED, PENDED, EXPIRED","Referral decision. One of APPROVED, DENIED, PENDED, or EXPIRED."
+Referral,10,Record Created Date,8,Date,YYYYMMDD,Date the referral record was created. Format YYYYMMDD.
+Referral,11,Expiration Date,8,Date,YYYYMMDD,Date the authorization expires. Format YYYYMMDD.
+Referral,12,Best Medical Interest Flag,1,Character,Y or N,Y if the VA referring clinician and the veteran determined community care was in the veteran's best medical interest. Otherwise N.
+Referral,13,Drive Time Minutes,3,Numeric,None,"Average drive time, in minutes, recorded on the referral. Right justified, not zero-filled. Not a payment edit."
+Referral,14,Wait Time Days,3,Numeric,None,"Wait time, in days, recorded on the referral. Right justified, not zero-filled. Not a payment edit."

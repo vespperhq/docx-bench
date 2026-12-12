@@ -1,0 +1,47 @@
+record_type,id,name,level_or_bits,detail,alt_note,reference
+PIN_FRONT,P1/2,Not used,NA,12-pair bracket connector; 11 pairs used,,halld_guess=
+PIN_FRONT,P3+/4-,Output #1,ECL,12-pair bracket connector; 11 pairs used,HPS_function=Reset,halld_guess=Busy
+PIN_FRONT,P5+/6-,Output #2,ECL,12-pair bracket connector; 11 pairs used,HPS_function=Trigger,halld_guess=Trigger
+PIN_FRONT,P7+/8-,Output #3,ECL,12-pair bracket connector; 11 pairs used,HPS_function=Clk250/2,halld_guess=Clk250/2
+PIN_FRONT,P9+/10-,Output #4,LVPECL 2.5 V,12-pair bracket connector; 11 pairs used,HPS_function=Clk125,halld_guess=Clk125
+PIN_FRONT,P11+/12-,Front panel BUSY in,Any-level differential,12-pair bracket connector; 11 pairs used,,halld_guess=
+PIN_FRONT,P13+/14-,Input TS#1,Any-level differential,12-pair bracket connector; 11 pairs used,,halld_guess=
+PIN_FRONT,P15+/16-,Input TS#2,Any-level differential,12-pair bracket connector; 11 pairs used,,halld_guess=
+PIN_FRONT,P17+/18-,Input TS#3,Any-level differential,12-pair bracket connector; 11 pairs used,,halld_guess=
+PIN_FRONT,P19+/20-,Input TS#4,Any-level differential,12-pair bracket connector; 11 pairs used,,halld_guess=
+PIN_FRONT,P21+/22-,Input TS#5,Any-level differential,12-pair bracket connector; 11 pairs used,,halld_guess=
+PIN_FRONT,P23+/24-,Input TS#6,Any-level differential,12-pair bracket connector; 11 pairs used,,halld_guess=
+PIN_JTAG,1,JTAG TDI,LVTTL,"6-pin header, fly-wire to Xilinx USB-II programmer",,manual section 7.4
+PIN_JTAG,2,JTAG TCK,LVTTL,"6-pin header, fly-wire to Xilinx USB-II programmer",,manual section 7.4
+PIN_JTAG,3,JTAG TMS,LVTTL,"6-pin header, fly-wire to Xilinx USB-II programmer",,manual section 7.4
+PIN_JTAG,4,JAG TDO,LVTTL,"6-pin header, fly-wire to Xilinx USB-II programmer",typo retained from the source table,manual section 7.4
+PIN_JTAG,5,Xilinx programmer Vref,2.5 V,"6-pin header, fly-wire to Xilinx USB-II programmer",,manual section 7.4
+PIN_JTAG,6,GND,0 V,"6-pin header, fly-wire to Xilinx USB-II programmer",,manual section 7.4
+WORD_TX,W-TIME,Time,15:14=01; 13:12=00,Lower 12 bits of TS time,,"forward link, TS or TI-master toward TIpcie; 16-bit word every 16 ns"
+WORD_TX,W-CTRL,Control,15:14=01; 13:12=01,Control or command,,"forward link, TS or TI-master toward TIpcie; 16-bit word every 16 ns"
+WORD_TX,W-STROBE,Trigger Strobe,15:14=01; 13:12=10,quadrant; Type in bits 9:8; event type in bits 7:0,,"forward link, TS or TI-master toward TIpcie; 16-bit word every 16 ns"
+WORD_TX,W-CONTENT,Trigger Content,15:14=01; 13:12=11,Additional trigger data; not used on this lot,,"forward link, TS or TI-master toward TIpcie; 16-bit word every 16 ns"
+WORD_TX,W-GTP,GTP trigger,15:14=10; 13:12=01,Quadrant; Type; event type,,"forward link, TS or TI-master toward TIpcie; 16-bit word every 16 ns"
+WORD_TX,W-FP,FP trigger,15:14=10; 13:12=10,Quadrant; Type; event type,,"forward link, TS or TI-master toward TIpcie; 16-bit word every 16 ns"
+WORD_TX,W-PART,TS partition,15:14=10; 13:12=11,"TS4(2:0), TS3(2:0), TS2(2:0), TS1(2:0); 000 means no trigger",,"forward link, TS or TI-master toward TIpcie; 16-bit word every 16 ns"
+WORD_TX_TYPE,TYPE-98,Bit 9:8 type field,01 Trigger1; 10 Trigger2; 11 Sync trigger; 00 no trigger,Applies inside the trigger strobe / GTP / FP words,,manual section 3.5
+WORD_RX,R-ACK,Ack/Busy,13:12=01,"Busy, trigger ack, sync/reset request, block received, block ack. Parity in bits 15:14 is 00 or 11.",,"return path, TIpcie toward TD or TI-master; status has priority over register data"
+WORD_RX,R-CRATE,Register crate ID,13:12=10; bits 11:8=0010,Crate ID bits 7:0,,"return path, TIpcie toward TD or TI-master; status has priority over register data"
+WORD_RX,R-READY,Register board ready,13:12=10; leading bits 010,Board ready and trigger source bits 7:0,,"return path, TIpcie toward TD or TI-master; status has priority over register data"
+WORD_RX,R-BSIZE,Register new block size,13:12=10; leading bits 011,NewBlockSize,,"return path, TIpcie toward TD or TI-master; status has priority over register data"
+COMPONENT,U20,XC5VLX30T-1FF665C,,"Xilinx Virtex-5 LXT FPGA, FF665",do not rewrite the package as FFG665,"lot identity, not a price"
+COMPONENT,UPG2,XCF32PVO48C,,"Platform Flash PROM, two revisions if uncompressed",,"lot identity, not a price"
+COMPONENT,QSFPA,AFBR-79EIDZ,,4 Tx / 4 Rx parallel optic; replaces HFBR-7924 optic interface,module Ethernet rating is not the trigger-link rate,"lot identity, not a price"
+COMPONENT,U13,AD9510BCP,,"Clock distribution, derives slower clocks from 250 MHz",,"lot identity, not a price"
+COMPONENT,UC01,CCPD-034,,250 MHz low-jitter oscillator,,"lot identity, not a price"
+COMPONENT,UPG1,kc2520-33MHz,,33 MHz miniature oscillator,,"lot identity, not a price"
+COMPONENT,UIO4,MC100EP91M,,Any-level to ECL translator,,"lot identity, not a price"
+COMPONENT,TB1,MAX9602EUG,,"Differential discriminator, also TB2",,"lot identity, not a price"
+COMPONENT,PS1,NMH1205SC,,"DC-DC, +5 V and -5 V from +12 V",,"lot identity, not a price"
+COMPONENT,UP3,LTM4604EV,,DC-DC module,,"lot identity, not a price"
+COMPONENT,UP2,TPS74401RGWT,,"LDO, also UP4, UP5, UPG5",,"lot identity, not a price"
+COMPONENT,SC1,DIP-8,,Firmware revision and front-panel source select,,"lot identity, not a price"
+COMPONENT,USFM,AT45DB021D-SSH,,Serial flash,,"lot identity, not a price"
+PCI_ID,VENDOR,D0E1,,"Manufacturer ID, DOE lab",,enumeration
+PCI_ID,DEVICE,71E0,,TI PCI Express,,enumeration
+OUTPUT_POLICY,SHIP,software,SC1 bits 4:3 = 00,Outputs controlled by BAR0 offset 0x4C bits 3:0,HPS map is not this lot,halld_guess column is not approved
